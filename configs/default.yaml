@@ -1,0 +1,33 @@
+dataset:
+  name: tpch
+  scale_factors: [0.125, 0.25, 0.5, 1.0]
+  generator: official_tpch_tools_or_duckdb_fallback
+
+queries:
+  - name: q3_count
+    sql: queries/tpch/q3_count.sql
+    primary_private_relation: customer
+  - name: q12_count
+    sql: queries/tpch/q12_count.sql
+    primary_private_relation: orders
+
+privacy:
+  epsilons: [0.2, 0.4, 0.8, 1.6]
+  beta: 0.1
+  global_sensitivity: 1000000
+  tau_min: 2
+  tau_growth: 2
+
+trials:
+  debug: 10
+  final: 100
+  trimmed_error:
+    drop_best: 20
+    drop_worst: 20
+
+performance:
+  cold_start: true
+  warm_start_cache: true
+  parallel_tau: true
+  early_stop: true
+

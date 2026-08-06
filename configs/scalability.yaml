@@ -1,0 +1,23 @@
+dataset:
+  name: tpch
+  scale_factors: [0.125, 0.25, 0.5, 1.0]
+  database_directory: data
+
+query:
+  name: q3_count
+  primary_private_relation: customer
+
+privacy:
+  epsilons: [0.2, 0.4, 0.8, 1.6]
+  beta: 0.1
+  global_sensitivity: 1000000
+
+trials: 100
+seed: 20260806
+
+output:
+  trials: results/scalability_trials.csv
+  accuracy: results/scalability_accuracy.csv
+  performance: results/scalability_performance.csv
+  dataset: results/scalability_dataset.csv
+

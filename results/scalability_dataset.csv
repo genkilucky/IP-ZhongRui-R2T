@@ -1,0 +1,5 @@
+query,scale_factor,customer_rows,orders_rows,lineitem_rows,contributing_customers,true_answer,contribution_sum,max_contribution,database_generated
+q3_count,0.125,18750,187500,750594,1127,3944,3944,15,False
+q3_count,0.25,37500,375000,1499579,2200,7816,7816,15,True
+q3_count,0.5,75000,750000,2999671,4312,15628,15628,26,True
+q3_count,1.0,150000,1500000,6001215,8643,30519,30519,20,True

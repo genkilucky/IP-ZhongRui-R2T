@@ -22,3 +22,10 @@ def test_r2t_is_reproducible_for_a_fixed_seed() -> None:
     second = r2t_count(contributions, 0.8, 0.1, 16, np.random.default_rng(7))
     assert first == second
 
+
+def test_r2t_returns_zero_when_all_adjusted_candidates_are_negative() -> None:
+    result = r2t_count(
+        np.asarray([1]), 0.01, 0.1, 16, np.random.default_rng(7)
+    )
+    assert result.answer == 0.0
+    assert result.selected_tau == 0

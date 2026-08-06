@@ -99,6 +99,16 @@ The smoke command generates TPC-H SF `0.125` on first run, executes the
 The first measured result is documented in
 [`docs/smoke_result.md`](docs/smoke_result.md).
 
+Run the four-scale scalability experiment with:
+
+```bash
+python scripts/run_scalability.py --config configs/scalability.yaml
+```
+
+This writes consolidated trial, accuracy, performance, and dataset CSV files.
+The measured result is documented in
+[`docs/scalability_result.md`](docs/scalability_result.md).
+
 ## Implemented Smoke Pipeline
 
 The current implementation covers the self-join-free COUNT path:

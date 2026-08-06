@@ -82,13 +82,37 @@ results/             Placeholder for generated results.
 
 ## Quick Start
 
-This is currently a planning scaffold. Implementation will be added in weekly milestones.
-
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python scripts/run_experiment.py --config configs/smoke.yaml
 ```
+
+The smoke command generates TPC-H SF `0.125` on first run, executes the
+`Q3-count` workload, runs 100 trials for four epsilon values, and writes:
+
+- `results/smoke_trials.csv`
+- `results/smoke_accuracy.csv`
+- `results/smoke_performance.csv`
+
+The first measured result is documented in
+[`docs/smoke_result.md`](docs/smoke_result.md).
+
+## Implemented Smoke Pipeline
+
+The current implementation covers the self-join-free COUNT path:
+
+1. generate TPC-H data with DuckDB's TPC-H generator;
+2. execute the Q3-inspired join and extract each customer's contribution;
+3. verify that summed contributions equal the direct SQL COUNT result;
+4. apply the paper's naive truncation for self-join-free queries;
+5. run R2T equations (7)-(8) over a geometric tau grid;
+6. compare against Laplace noise calibrated directly to `GS_Q`;
+7. report raw trials, trimmed accuracy summaries, and stage timings.
+
+This is an R2T reproduction for a self-join-free count query, not yet the
+paper's general LP/CPLEX implementation for self-joins and projections.
 
 ## One-Month Target
 
@@ -99,4 +123,3 @@ By the end of the month, the repository should contain a runnable reproduction p
 3. compute R2T-style noisy answers over multiple epsilons;
 4. compare accuracy against baselines and paper-level expectations;
 5. benchmark runtime and simple acceleration methods.
-

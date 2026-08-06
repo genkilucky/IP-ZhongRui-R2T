@@ -1,0 +1,11 @@
+query,scale_factor,stage,seconds,cold_start
+q3_count,0.125,data_generation,0.970090667,True
+q3_count,0.125,contribution_query,0.0037809160000001896,True
+q3_count,0.125,r2t_per_trial_epsilon_0.2,6.07467100000747e-05,False
+q3_count,0.125,naive_laplace_gs_per_trial_epsilon_0.2,5.956219999951884e-06,False
+q3_count,0.125,r2t_per_trial_epsilon_0.4,4.951500999993641e-05,False
+q3_count,0.125,naive_laplace_gs_per_trial_epsilon_0.4,5.231270000081168e-06,False
+q3_count,0.125,r2t_per_trial_epsilon_0.8,5.0928310000184496e-05,False
+q3_count,0.125,naive_laplace_gs_per_trial_epsilon_0.8,5.361290000003294e-06,False
+q3_count,0.125,r2t_per_trial_epsilon_1.6,4.933551999995345e-05,False
+q3_count,0.125,naive_laplace_gs_per_trial_epsilon_1.6,5.1428900000338725e-06,False

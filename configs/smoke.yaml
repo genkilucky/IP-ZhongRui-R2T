@@ -1,0 +1,22 @@
+dataset:
+  name: tpch
+  scale_factor: 0.125
+  database: data/tpch_sf_0_125.duckdb
+
+query:
+  name: q3_count
+  primary_private_relation: customer
+
+privacy:
+  epsilons: [0.2, 0.4, 0.8, 1.6]
+  beta: 0.1
+  global_sensitivity: 1000000
+
+trials: 100
+seed: 20260806
+
+output:
+  trials: results/smoke_trials.csv
+  accuracy: results/smoke_accuracy.csv
+  performance: results/smoke_performance.csv
+

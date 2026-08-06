@@ -1,0 +1,22 @@
+dataset:
+  scale_factor: 1.0
+  database: data/tpch_sf_1_0.duckdb
+  cache_directory: data/contribution_cache
+
+queries: [q3_count, q12_count]
+
+privacy:
+  epsilon: 0.8
+  beta: 0.1
+  global_sensitivity: 1000000
+
+benchmark:
+  mechanism_iterations: 1000
+  cache_load_iterations: 100
+  index_build_iterations: 100
+  parallel_workers: 4
+  equivalence_seeds: 20
+  seed: 20260806
+
+output: results/optimization_performance.csv
+

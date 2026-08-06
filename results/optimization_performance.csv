@@ -1,0 +1,15 @@
+query,scale_factor,private_tuples,category,method,iterations,seconds_per_operation,speedup_vs_category_baseline,equivalent_to_sequential
+q3_count,1.0,8643,input,database_contribution_query,1,0.03144350000000001,1.0,True
+q3_count,1.0,8643,input,contribution_cache_write,1,0.00041924999999998214,74.99940369708135,True
+q3_count,1.0,8643,input,contribution_cache_load,100,7.652042000000025e-05,410.9164586394051,True
+q3_count,1.0,8643,setup,contribution_index_build,100,4.296541999999959e-05,,True
+q3_count,1.0,8643,mechanism,sequential_tau,1000,0.000148022875,1.0,True
+q3_count,1.0,8643,mechanism,indexed_tau,1000,1.6117583999999962e-05,9.183936934964963,True
+q3_count,1.0,8643,mechanism,parallel_tau,1000,0.00045748958399999994,0.32355463419687386,True
+q12_count,1.0,29099,input,database_contribution_query,1,0.033086624999999925,1.0,True
+q12_count,1.0,29099,input,contribution_cache_write,1,0.0008297500000000735,39.87541428140644,True
+q12_count,1.0,29099,input,contribution_cache_load,100,9.02379100000017e-05,366.6599215340792,True
+q12_count,1.0,29099,setup,contribution_index_build,100,9.24470799999999e-05,,True
+q12_count,1.0,29099,mechanism,sequential_tau,1000,0.0003215813330000001,1.0,True
+q12_count,1.0,29099,mechanism,indexed_tau,1000,1.5654125000000184e-05,20.54291332156836,True
+q12_count,1.0,29099,mechanism,parallel_tau,1000,0.0005185547920000003,0.6201491876291444,True

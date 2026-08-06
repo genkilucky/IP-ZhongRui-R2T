@@ -1,9 +1,17 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 
 from r2t_repro.noise import tau_grid
-from r2t_repro.r2t import naive_truncated_count, r2t_count
+from r2t_repro.r2t import (
+    ContributionIndex,
+    naive_truncated_count,
+    r2t_count,
+    r2t_count_indexed,
+    r2t_count_parallel,
+)
 
 
 def test_tau_grid_includes_configured_bound() -> None:
@@ -29,3 +37,27 @@ def test_r2t_returns_zero_when_all_adjusted_candidates_are_negative() -> None:
     )
     assert result.answer == 0.0
     assert result.selected_tau == 0
+
+
+def test_indexed_and_parallel_r2t_match_sequential() -> None:
+    contributions = np.asarray([1, 2, 3, 8, 13])
+    expected = r2t_count(contributions, 0.8, 0.1, 16, np.random.default_rng(9))
+    indexed = r2t_count_indexed(
+        ContributionIndex.build(contributions),
+        0.8,
+        0.1,
+        16,
+        np.random.default_rng(9),
+    )
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        parallel = r2t_count_parallel(
+            contributions,
+            0.8,
+            0.1,
+            16,
+            np.random.default_rng(9),
+            executor,
+        )
+
+    assert indexed == expected
+    assert parallel == expected

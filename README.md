@@ -118,6 +118,16 @@ python scripts/run_scalability.py --config configs/q12_scalability.yaml
 Its measured result and comparison with Q3 are documented in
 [`docs/q12_result.md`](docs/q12_result.md).
 
+Run the acceleration benchmark with:
+
+```bash
+python scripts/run_performance.py --config configs/performance.yaml
+```
+
+This compares database extraction, contribution caching, sequential tau,
+indexed tau, and parallel tau. Results and engineering decisions are in
+[`docs/performance_optimization.md`](docs/performance_optimization.md).
+
 ## Implemented Smoke Pipeline
 
 The current implementation covers the self-join-free COUNT path for Q3 and Q12:

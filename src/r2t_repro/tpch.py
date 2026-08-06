@@ -158,6 +158,17 @@ def load_query_contributions(
         orders_rows=counts["orders"],
         lineitem_rows=counts["lineitem"],
     )
+
+
+def save_contribution_cache(path: Path, contributions: np.ndarray) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.save(path, contributions.astype(np.int64, copy=False), allow_pickle=False)
+
+
+def load_contribution_cache(path: Path) -> np.ndarray:
+    return np.load(path, allow_pickle=False)
+
+
 def _has_tpch_tables(connection: duckdb.DuckDBPyConnection) -> bool:
     found = connection.execute(
         """

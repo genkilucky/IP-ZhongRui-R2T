@@ -39,8 +39,8 @@ Rules for this reproduction:
 
 Initial candidates:
 
-- `Q3-count`: adapted from TPC-H Q3 structure, with `GROUP BY` removed and aggregation changed to `COUNT(*)`.
-- `Q12-count`: adapted from TPC-H Q12 structure, with `GROUP BY` removed and aggregation changed to `COUNT(*)`.
+- `Q3-count` (implemented): adapted from TPC-H Q3 structure, with `GROUP BY` removed and aggregation changed to `COUNT(*)`; protects `customer` tuples.
+- `Q12-count` (implemented): adapted from TPC-H Q12 structure, with `GROUP BY` removed and aggregation changed to `COUNT(*)`; protects `orders` tuples.
 
 Optional stretch:
 
@@ -109,9 +109,18 @@ This writes consolidated trial, accuracy, performance, and dataset CSV files.
 The measured result is documented in
 [`docs/scalability_result.md`](docs/scalability_result.md).
 
+Run the second-query experiment with:
+
+```bash
+python scripts/run_scalability.py --config configs/q12_scalability.yaml
+```
+
+Its measured result and comparison with Q3 are documented in
+[`docs/q12_result.md`](docs/q12_result.md).
+
 ## Implemented Smoke Pipeline
 
-The current implementation covers the self-join-free COUNT path:
+The current implementation covers the self-join-free COUNT path for Q3 and Q12:
 
 1. generate TPC-H data with DuckDB's TPC-H generator;
 2. execute the Q3-inspired join and extract each customer's contribution;

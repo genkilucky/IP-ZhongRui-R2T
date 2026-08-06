@@ -1,4 +1,4 @@
-"""Run Q3-count over multiple TPC-H scale factors."""
+"""Run a supported count query over multiple TPC-H scale factors."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from r2t_repro.experiment import ExperimentFrames, run_q3_experiment
+from r2t_repro.experiment import ExperimentFrames, run_query_experiment
 
 
 def parse_args() -> argparse.Namespace:
@@ -44,7 +44,7 @@ def main() -> None:
         scale_factor = float(scale_factor_value)
         print(f"Running TPC-H SF={scale_factor}...")
         runs.append(
-            run_q3_experiment(
+            run_query_experiment(
                 database=database_path(database_directory, scale_factor),
                 scale_factor=scale_factor,
                 query_name=config["query"]["name"],

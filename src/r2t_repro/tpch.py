@@ -8,6 +8,13 @@ import duckdb
 import numpy as np
 
 
+@dataclass(frozen=True)
+class QueryDefinition:
+    primary_private_relation: str
+    contributions_sql: str
+    count_sql: str
+
+
 Q3_CONTRIBUTIONS_SQL = """
 SELECT
     customer.c_custkey AS private_id,
@@ -36,11 +43,53 @@ WHERE customer.c_mktsegment = 'BUILDING'
   AND lineitem.l_shipdate > DATE '1995-03-15'
 """
 
+Q12_CONTRIBUTIONS_SQL = """
+SELECT
+    orders.o_orderkey AS private_id,
+    COUNT(*)::BIGINT AS contribution
+FROM orders
+JOIN lineitem
+  ON orders.o_orderkey = lineitem.l_orderkey
+WHERE lineitem.l_shipmode IN ('MAIL', 'SHIP')
+  AND lineitem.l_commitdate < lineitem.l_receiptdate
+  AND lineitem.l_shipdate < lineitem.l_commitdate
+  AND lineitem.l_receiptdate >= DATE '1994-01-01'
+  AND lineitem.l_receiptdate < DATE '1995-01-01'
+GROUP BY orders.o_orderkey
+ORDER BY orders.o_orderkey
+"""
+
+Q12_COUNT_SQL = """
+SELECT COUNT(*)::BIGINT
+FROM orders
+JOIN lineitem
+  ON orders.o_orderkey = lineitem.l_orderkey
+WHERE lineitem.l_shipmode IN ('MAIL', 'SHIP')
+  AND lineitem.l_commitdate < lineitem.l_receiptdate
+  AND lineitem.l_shipdate < lineitem.l_commitdate
+  AND lineitem.l_receiptdate >= DATE '1994-01-01'
+  AND lineitem.l_receiptdate < DATE '1995-01-01'
+"""
+
+QUERY_DEFINITIONS = {
+    "q3_count": QueryDefinition(
+        primary_private_relation="customer",
+        contributions_sql=Q3_CONTRIBUTIONS_SQL,
+        count_sql=Q3_COUNT_SQL,
+    ),
+    "q12_count": QueryDefinition(
+        primary_private_relation="orders",
+        contributions_sql=Q12_CONTRIBUTIONS_SQL,
+        count_sql=Q12_COUNT_SQL,
+    ),
+}
+
 
 @dataclass(frozen=True)
 class TpchLoadResult:
     contributions: np.ndarray
     true_answer: int
+    primary_private_relation: str
     generated: bool
     generation_seconds: float
     query_seconds: float
@@ -55,7 +104,17 @@ def _extension_directory() -> Path:
     return path
 
 
-def load_q3_contributions(database: Path, scale_factor: float) -> TpchLoadResult:
+def load_query_contributions(
+    database: Path, scale_factor: float, query_name: str
+) -> TpchLoadResult:
+    try:
+        query = QUERY_DEFINITIONS[query_name]
+    except KeyError as error:
+        supported = ", ".join(sorted(QUERY_DEFINITIONS))
+        raise ValueError(
+            f"Unsupported query {query_name!r}; supported queries: {supported}"
+        ) from error
+
     database.parent.mkdir(parents=True, exist_ok=True)
     connection = duckdb.connect(str(database))
     connection.execute(f"SET extension_directory='{_extension_directory()}'")
@@ -75,8 +134,8 @@ def load_q3_contributions(database: Path, scale_factor: float) -> TpchLoadResult
     }
 
     started = perf_counter()
-    rows = connection.execute(Q3_CONTRIBUTIONS_SQL).fetchall()
-    true_answer = int(connection.execute(Q3_COUNT_SQL).fetchone()[0])
+    rows = connection.execute(query.contributions_sql).fetchall()
+    true_answer = int(connection.execute(query.count_sql).fetchone()[0])
     query_seconds = perf_counter() - started
     connection.close()
 
@@ -84,13 +143,14 @@ def load_q3_contributions(database: Path, scale_factor: float) -> TpchLoadResult
     contribution_sum = int(contributions.sum())
     if contribution_sum != true_answer:
         raise RuntimeError(
-            "Q3 contribution extraction mismatch: "
+            f"{query_name} contribution extraction mismatch: "
             f"sum={contribution_sum}, direct_count={true_answer}"
         )
 
     return TpchLoadResult(
         contributions=contributions,
         true_answer=true_answer,
+        primary_private_relation=query.primary_private_relation,
         generated=generated,
         generation_seconds=generation_seconds,
         query_seconds=query_seconds,
@@ -98,8 +158,6 @@ def load_q3_contributions(database: Path, scale_factor: float) -> TpchLoadResult
         orders_rows=counts["orders"],
         lineitem_rows=counts["lineitem"],
     )
-
-
 def _has_tpch_tables(connection: duckdb.DuckDBPyConnection) -> bool:
     found = connection.execute(
         """

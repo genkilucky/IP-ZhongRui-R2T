@@ -1,0 +1,5 @@
+query,scale_factor,customer_rows,orders_rows,lineitem_rows,contributing_private_tuples,true_answer,contribution_sum,max_contribution,database_generated
+q12_count,0.125,18750,187500,750594,3664,3919,3919,3,False
+q12_count,0.25,37500,375000,1499579,7276,7765,7765,3,False
+q12_count,0.5,75000,750000,2999671,14609,15571,15571,4,False
+q12_count,1.0,150000,1500000,6001215,29099,30988,30988,4,False

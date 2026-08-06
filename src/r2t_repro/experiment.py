@@ -9,7 +9,7 @@ import pandas as pd
 
 from .metrics import relative_error, summarize_errors
 from .r2t import global_sensitivity_laplace, r2t_count
-from .tpch import load_q3_contributions
+from .tpch import load_query_contributions
 
 
 @dataclass(frozen=True)
@@ -20,7 +20,7 @@ class ExperimentFrames:
     dataset: pd.DataFrame
 
 
-def run_q3_experiment(
+def run_query_experiment(
     *,
     database: Path,
     scale_factor: float,
@@ -31,7 +31,7 @@ def run_q3_experiment(
     trials: int,
     seed: int,
 ) -> ExperimentFrames:
-    load = load_q3_contributions(database, scale_factor)
+    load = load_query_contributions(database, scale_factor, query_name)
     contributions = load.contributions
     true_answer = load.true_answer
     max_contribution = int(contributions.max(initial=0))
@@ -116,6 +116,7 @@ def run_q3_experiment(
             {
                 "method": method,
                 "query": query_name,
+                "primary_private_relation": load.primary_private_relation,
                 "scale_factor": scale_factor,
                 "epsilon": epsilon,
                 "trials": trials,
@@ -132,7 +133,7 @@ def run_q3_experiment(
                 "customer_rows": load.customer_rows,
                 "orders_rows": load.orders_rows,
                 "lineitem_rows": load.lineitem_rows,
-                "contributing_customers": len(contributions),
+                "contributing_private_tuples": len(contributions),
                 "true_answer": true_answer,
                 "contribution_sum": int(contributions.sum()),
                 "max_contribution": max_contribution,
@@ -147,4 +148,3 @@ def run_q3_experiment(
         performance=pd.DataFrame(performance_rows),
         dataset=dataset_frame,
     )
-

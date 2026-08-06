@@ -11,7 +11,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from r2t_repro.experiment import run_q3_experiment
+from r2t_repro.experiment import run_query_experiment
 
 
 def parse_args() -> argparse.Namespace:
@@ -32,7 +32,7 @@ def main() -> None:
     dataset = config["dataset"]
     privacy = config["privacy"]
 
-    frames = run_q3_experiment(
+    frames = run_query_experiment(
         database=resolve(dataset["database"]),
         scale_factor=float(dataset["scale_factor"]),
         query_name=config["query"]["name"],

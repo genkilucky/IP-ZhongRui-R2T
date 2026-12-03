@@ -1,0 +1,5 @@
+query,scale_factor,stage,seconds,cold_start
+q12_customer_reconstructed,1.0,data_generation,0.0,False
+q12_customer_reconstructed,1.0,contribution_query,0.2898042993620038,False
+q12_customer_reconstructed,1.0,r2t_per_trial_epsilon_0.8,0.0032711119763553145,False
+q12_customer_reconstructed,1.0,naive_laplace_gs_per_trial_epsilon_0.8,6.879099644720555e-05,False

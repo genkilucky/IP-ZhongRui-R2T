@@ -1,0 +1,15 @@
+dataset:
+  scale_factor: 1.0
+  database: data/tpch_sf_1_0.duckdb
+query:
+  name: q12_paper_orders
+privacy:
+  epsilons: [0.8]
+  beta: 0.1
+  global_sensitivity: 1000000
+trials: 100
+seed: 20260806
+output:
+  trials: results/q12_paper_orders_trials.csv
+  accuracy: results/q12_paper_orders_accuracy.csv
+  performance: results/q12_paper_orders_performance.csv

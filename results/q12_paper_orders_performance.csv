@@ -1,0 +1,5 @@
+query,scale_factor,stage,seconds,cold_start
+q12_paper_orders,1.0,data_generation,0.0,False
+q12_paper_orders,1.0,contribution_query,0.9326070994138718,False
+q12_paper_orders,1.0,r2t_per_trial_epsilon_0.8,0.1556056109815836,False
+q12_paper_orders,1.0,naive_laplace_gs_per_trial_epsilon_0.8,0.000138614047318697,False

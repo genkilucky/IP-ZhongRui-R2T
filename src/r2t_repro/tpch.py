@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import gettempdir
 from time import perf_counter
 
 import duckdb
@@ -71,7 +72,33 @@ WHERE lineitem.l_shipmode IN ('MAIL', 'SHIP')
   AND lineitem.l_receiptdate < DATE '1995-01-01'
 """
 
+Q12_CUSTOMER_FROM = """
+FROM lineitem l
+JOIN orders o ON l.l_orderkey = o.o_orderkey
+JOIN customer c ON o.o_custkey = c.c_custkey
+"""
+
 QUERY_DEFINITIONS = {
+    "q12_paper_orders": QueryDefinition(
+        primary_private_relation="orders",
+        contributions_sql="""
+            SELECT o.o_orderkey, COUNT(*)
+            FROM orders o JOIN lineitem l ON o.o_orderkey = l.l_orderkey
+            GROUP BY o.o_orderkey ORDER BY o.o_orderkey
+        """,
+        count_sql="""
+            SELECT COUNT(*)
+            FROM orders o JOIN lineitem l ON o.o_orderkey = l.l_orderkey
+        """,
+    ),
+    "q12_customer_reconstructed": QueryDefinition(
+        primary_private_relation="customer",
+        contributions_sql=(
+            "SELECT c.c_custkey, COUNT(*) " + Q12_CUSTOMER_FROM
+            + " GROUP BY c.c_custkey ORDER BY c.c_custkey"
+        ),
+        count_sql="SELECT COUNT(*) " + Q12_CUSTOMER_FROM,
+    ),
     "q3_count": QueryDefinition(
         primary_private_relation="customer",
         contributions_sql=Q3_CONTRIBUTIONS_SQL,
@@ -99,7 +126,7 @@ class TpchLoadResult:
 
 
 def _extension_directory() -> Path:
-    path = Path("/private/tmp/r2t_duckdb_extensions")
+    path = Path(gettempdir()) / "r2t_duckdb_extensions"
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -117,7 +144,7 @@ def load_query_contributions(
 
     database.parent.mkdir(parents=True, exist_ok=True)
     connection = duckdb.connect(str(database))
-    connection.execute(f"SET extension_directory='{_extension_directory()}'")
+    connection.execute("SET extension_directory = ?", [str(_extension_directory())])
 
     generated = not _has_tpch_tables(connection)
     generation_seconds = 0.0

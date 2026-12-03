@@ -1,5 +1,13 @@
 # IP-ZhongRui-R2T
 
+## Report Experiments
+
+Run `python scripts/run_experiment.py --config configs/q12_paper_orders.yaml`
+to reproduce the order-private Q12 experiment, or run
+`python scripts/run_q12_comparison.py` for the matched R2T and Shifted Inverse
+comparison. See [the experiment report](docs/paper_comparison.md) for the
+query reconstruction, settings, results, and limitations.
+
 Lightweight reproduction plan for **R2T: Instance-optimal Truncation for Differentially Private Query Evaluation with Foreign Keys**.
 
 This repository is scoped as a 1-month reproduction project, not a deep research extension. The goal is to reproduce the core behavior of R2T on a small number of TPC-H style SQL queries and report:
